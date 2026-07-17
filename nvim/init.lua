@@ -40,7 +40,7 @@ if vim.g.vscode then
     map('n', '<leader>k', function() vscode.action('workbench.action.focusAboveGroup') end)
     map('n', '<leader>l', function() vscode.action('workbench.action.focusRightGroup') end)
 
-    -- Nice to have (Save / Quit / Diagnostics)
+    -- General Utilities (Save / Quit / Diagnostics)
     map('n', '<leader>w', function() vscode.action('workbench.action.files.save') end)
     map('n', '<leader>q', function() vscode.action('workbench.action.closeActiveEditor') end)
     map('n', '[d', function() vscode.action('editor.action.marker.prev') end)
@@ -78,3 +78,18 @@ if vim.g.vscode then
     map('v', 'gb', function() vscode.action('editor.action.blockComment') end)
     map('v', 'gu', function() vscode.action('editor.action.removeCommentBlock') end)
 end
+
+-- ===================================================================
+-- Section 3: Highlight on Yank (Text blink when copying)
+-- ===================================================================
+local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
+vim.api.nvim_create_autocmd('TextYankPost', {
+    callback = function()
+        vim.highlight.on_yank({
+            higroup = 'IncSearch', -- Uses the native incsearch color from your VS Code theme
+            timeout = 300,         -- Highlight duration in milliseconds (300ms)
+        })
+    end,
+    group = highlight_group,
+    pattern = '*',
+})

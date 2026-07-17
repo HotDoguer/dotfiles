@@ -6,6 +6,7 @@
   "workbench.editor.highlightModifiedTabs": true, // Highlights tabs with unsaved changes
   "workbench.editor.pinnedTabsOnSeparateRow": true, // Displays pinned tabs on a separate row
   "workbench.sideBar.location": "right",
+  "workbench.editor.enablePreview": false,
   // "workbench.statusBar.visible": false,
   // "workbench.activityBar.location": "hidden"
 
@@ -32,19 +33,14 @@
   "editor.occurrencesHighlight": "off",
   "editor.fontFamily": "'JetBrains Mono', 'monospace', monospace",
   "editor.fontWeight": "450",
-  // "cSpell.language": "en,en-GB",
-  "cSpell.language": "en,es",
-  "cSpell.diagnosticLevel": "Hint",
+  "editor.renderWhitespace": "all",
+  // "editor.trimAutoWhitespace": false,
+  // "editor.autoIndent": "none",
+  "diffEditor.codeLens": true,
 
-  "todo-tree.ripgrep.ripgrep": "C:\\Users\\alexs\\AppData\\Local\\Programs\\Microsoft VS Code\\resources\\app\\node_modules\\@vscode\\ripgrep-universal\\bin\\win32-x64\\rg.exe",
-
-  // TERMINAL SETTINGS
-  "terminal.integrated.cursorWidth": 2, // Sets the width of the terminal cursor
-  "terminal.integrated.cursorStyle": "line", // Sets the terminal cursor style to a line
-  "terminal.integrated.rightClickBehavior": "copyPaste", // Copies or pastes on right-click in the terminal
-  "terminal.integrated.tabs.focusMode": "singleClick", // Allows single-click focus for terminal tabs
-  "terminal.integrated.fontFamily": "MesloLGM Nerd Font",
-  "terminal.integrated.fontSize": 13,
+  // INDENTATION SETTINGS
+  "indenticator.width": 0.4, // Sets the width of the indentation indicator
+  "indenticator.color.dark": "rgba(255,255,255,0.1)", // Sets the color of the indentation indicator in dark themes
 
   // FILE SETTINGS
   "files.autoSave": "afterDelay", // Automatically saves files after a delay
@@ -56,15 +52,13 @@
   "explorer.fileNesting.enabled": true, // Enables file nesting in the explorer
   "explorer.fileNesting.expand": false, // Collapses nested files by default
 
-  // DOCKER SETTINGS
-  "docker.containers.description": ["ContainerName", "Status"], // Sets the container description format
-
-  // WEB TOOLS
-
-  // DEBUGGING SETTINGS
-  "debug.showBreakpointsInOverviewRuler": true, // Shows breakpoints in the overview ruler
-  "debug.showVariableTypes": true, // Displays variable types during debugging
-  "debug.terminal.clearBeforeReusing": true, // Clears terminal output before reusing it
+  // TERMINAL SETTINGS
+  "terminal.integrated.cursorWidth": 2, // Sets the width of the terminal cursor
+  "terminal.integrated.cursorStyle": "line", // Sets the terminal cursor style to a line
+  "terminal.integrated.rightClickBehavior": "copyPaste", // Copies or pastes on right-click in the terminal
+  "terminal.integrated.tabs.focusMode": "singleClick", // Allows single-click focus for terminal tabs
+  "terminal.integrated.fontFamily": "MesloLGM Nerd Font",
+  "terminal.integrated.fontSize": 13,
 
   // ZEN MODE SETTINGS
   "zenMode.centerLayout": false, // Disables centering the layout in Zen Mode
@@ -73,36 +67,85 @@
   "zenMode.hideStatusBar": false,
   "zenMode.hideActivityBar": false,
 
-  // JAVA SETTINGS
-  "java.saveActions.organizeImports": true, // Automatically organizes imports on save
-  "java.import.gradle.java.home": "C:\\Users\\alexs\\AppData\\Local\\Programs\\Android Studio\\jbr",
+  // DEBUGGING SETTINGS
+  "debug.showBreakpointsInOverviewRuler": true, // Shows breakpoints in the overview ruler
+  "debug.showVariableTypes": true, // Displays variable types during debugging
+  "debug.terminal.clearBeforeReusing": true, // Clears terminal output before reusing it
 
-  // GIT SETTINGS
+  // SECURITY & SYSTEM SETTINGS
+  "security.workspace.trust.untrustedFiles": "open", // Opens untrusted files without warnings
+  "update.showReleaseNotes": false,
+  "redhat.telemetry.enabled": false,
+  "chat.disableAIFeatures": false,
+
+  // GIT & REMOTE SETTINGS
   "git.autofetch": true, // Automatically fetches changes from the Git repository
+  "remote.SSH.remotePlatform": {
+    "192.168.1.111": "linux"
+  },
+  "gitlens.views.commits.showStashes": true,
+  "gitlens.views.scm.grouped.views": {
+    "commits": false,
+    "branches": false,
+    "remotes": false,
+    "stashes": false,
+    "tags": false,
+    "worktrees": false,
+    "contributors": false,
+    "fileHistory": false,
+    "repositories": false,
+    "searchAndCompare": false,
+    "launchpad": false
+  },
 
-  // DATABASE SETTINGS
+  // TOOLS & EXTENSIONS SETTINGS
+  "cSpell.language": "en,es",
+  "cSpell.diagnosticLevel": "Hint",
+  "todo-tree.ripgrep.ripgrep": "C:\\Users\\alexs\\AppData\\Local\\Programs\\Microsoft VS Code\\resources\\app\\node_modules\\@vscode\\ripgrep-universal\\bin\\win32-x64\\rg.exe",
+  "docker.containers.description": ["ContainerName", "Status"], // Sets the container description format
   "database-client.autoSync": true, // Automatically syncs the database client
 
   // LANGUAGE SPECIFIC SETTINGS
   "[python]": {
-    "editor.tabSize": 4, // Sets the tab size to 4 spaces for Python files
+    "editor.tabSize": 4 // Sets the tab size to 4 spaces for Python files
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
   },
 
-  // INDENTATION SETTINGS
-  "indenticator.width": 0.4, // Sets the width of the indentation indicator
-  "indenticator.color.dark": "rgba(255,255,255,0.1)", // Sets the color of the indentation indicator in dark themes
+  // JAVA SETTINGS
+  "java.saveActions.organizeImports": true, // Automatically organizes imports on save
+  "java.import.gradle.java.home": "C:\\Users\\alexs\\AppData\\Local\\Programs\\Android Studio\\jbr",
 
-  // SECURITY SETTINGS
-  "security.workspace.trust.untrustedFiles": "open", // Opens untrusted files without warnings
-  "update.showReleaseNotes": false,
+  // FLUTTER & DART SETTINGS
+  "dart.flutterSdkPath": "C:\\dev\\flutter",
+  "dart.debugExternalPackageLibraries": false,
+  "dart.debugSdkLibraries": false,
+  "[dart]": {
+    "editor.defaultFormatter": "Dart-Code.dart-code",
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true
+  },
 
   // NEOVIM SETTINGS
   "vscode-neovim.neovimExecutablePaths.win32": "C:\\Program Files\\Neovim\\bin\\nvim.exe",
   "vscode-neovim.neovimInitVimPaths.win32": "C:\\Users\\alexs\\AppData\\Local\\nvim\\init.lua",
   "workbench.colorCustomizations": {
     "editorCursor.background": "#1f1f28", // Color del caracter bajo el cursor (Kanagawa)
-    "editorCursor.foreground": "#e6c384", // Color del bloque del cursor
+    "editorCursor.foreground": "#e6c384" // Color del bloque del cursor
   },
+  "extensions.experimental.affinity": {
+    "asvetliakov.vscode-neovim": 1
+  }
 
   // VIM SETTINGS
   /*
@@ -124,7 +167,6 @@
     "editorCursor.background": "#1f1f28", // Sets the text unther the block cursor to on color
   },
 
-  "editor.renderWhitespace": "all",
   // "editor.trimAutoWhitespace": false,
   // "editor.autoIndent": "none",
   // "vim.smartRelativeLine": false,
@@ -205,56 +247,4 @@
     },
   ],
   */
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "remote.SSH.remotePlatform": {
-    "192.168.1.111": "linux",
-  },
-  "[dart]": {
-    "editor.defaultFormatter": "Dart-Code.dart-code",
-    "editor.formatOnSave": true,
-    "editor.formatOnType": true,
-  },
-  "[html]": {
-    "editor.defaultFormatter": "vscode.html-language-features",
-  },
-  "redhat.telemetry.enabled": false,
-  "dart.flutterSdkPath": "C:\\dev\\flutter",
-  "mssql.connectionGroups": [
-    {
-      "name": "ROOT",
-      "id": "ROOT",
-    },
-  ],
-  "mssql.connections": [],
-  "gitlens.views.commits.showStashes": true,
-  "gitlens.views.scm.grouped.views": {
-    "commits": false,
-    "branches": false,
-    "remotes": false,
-    "stashes": false,
-    "tags": false,
-    "worktrees": false,
-    "contributors": false,
-    "fileHistory": false,
-    "repositories": false,
-    "searchAndCompare": false,
-    "launchpad": false,
-  },
-  "cSpell.userWords": ["Conection"],
-  "dart.debugExternalPackageLibraries": false,
-  "dart.debugSdkLibraries": false,
-  "chat.disableAIFeatures": false,
-  "diffEditor.codeLens": true,
-  "workbench.editor.enablePreview": false,
-  "extensions.experimental.affinity": {
-    "asvetliakov.vscode-neovim": 1,
-  },
 }
