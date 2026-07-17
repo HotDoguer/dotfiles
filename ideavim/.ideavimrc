@@ -1,0 +1,98 @@
+" .ideavimrc - Unified configuration based on VS Code settings.
+" ------------------------------------------------------------------
+
+" -- Section 1: Core Options (From VS Code settings.json) --
+" ------------------------------------------------------------------
+set scrolloff=8
+set relativenumber
+set number
+set hlsearch
+set incsearch
+
+" -- Section 2: Leader Key --
+" ------------------------------------------------------------------
+let mapleader = " "
+
+" -- Section 3: Plugins & Built-ins --
+" ------------------------------------------------------------------
+set surround
+set multiple-cursors
+set commentary
+set argtextobj
+set easymotion
+set textobj-entire
+set ReplaceWithRegister
+set exchange
+set which-key
+
+" Replicate VS Code's Highlighted Yank
+Plug 'machakann/vim-highlightedyank'
+let g:highlightedyank_duration = 300
+
+" -- Section 4: Mappings (Non-Recursive) --
+" ------------------------------------------------------------------
+
+" --- NORMAL MODE ---
+
+" Navigation: Switch between buffers/tabs (CORREGIDO: S-h anterior, S-l siguiente)
+nnoremap <S-h> <Action>(PreviousTab)
+nnoremap <S-l> <Action>(NextTab)
+
+" Splits: Create vertical/horizontal splits
+nnoremap <leader>v <Action>(PerformActionGroup.RunAnything)<bar>:vsplit<CR>
+nnoremap <leader>s <Action>(PerformActionGroup.RunAnything)<bar>:split<CR>
+
+" Panes: Focus layout directionally (CORREGIDO: Anterior/Siguiente lógico)
+nnoremap <leader>h <Action>(MoveFocusToPreviousWindow)
+nnoremap <leader>j <Action>(MoveFocusToNextWindow)
+nnoremap <leader>k <Action>(MoveFocusToPreviousWindow)
+nnoremap <leader>l <Action>(MoveFocusToNextWindow)
+
+" Nice to have (Save / Quit / Exit)
+nnoremap <leader>w <Action>(SaveAll)
+nnoremap <leader>q <Action>(CloseActiveTab)
+nnoremap <leader>x <Action>(Exit)
+
+" Diagnostics: Previous/Next error
+nnoremap [d <Action>(GotoPreviousError)
+nnoremap ]d <Action>(GotoNextError)
+
+" Quick Fix / Intention Actions
+nnoremap <leader>ca <Action>(ShowIntentionActions)
+
+" Search File (Quick Open)
+nnoremap <leader>f <Action>(GotoFile)
+
+" Format Document
+nnoremap <leader>p <Action>(ReformatCode)
+
+" Show Definition Hover
+nnoremap gh <Action>(QuickJavaDoc)
+
+" Block Comment bindings (gb to toggle, gu to toggle/uncomment block)
+nnoremap gb <Action>(CommentByBlockComment)
+nnoremap gu <Action>(CommentByBlockComment)
+
+
+" --- VISUAL MODE ---
+
+" Stay in visual mode while indenting (Equivalencia nativa de Vim)
+vnoremap < <gv
+vnoremap > >gv
+
+" Move selected lines while staying in visual mode
+vnoremap J <Action>(MoveLineDown)
+vnoremap K <Action>(MoveLineUp)
+
+" Toggle comment selection (leader + c)
+vnoremap <leader>c <Action>(CommentByLineComment)
+
+" Visual Mode Block Comments
+vnoremap gb <Action>(CommentByBlockComment)
+vnoremap gu <Action>(CommentByBlockComment)
+
+
+" -- Section 5: IDE Integration Settings --
+" ------------------------------------------------------------------
+set ideajoin
+set ideastatusicon=gray
