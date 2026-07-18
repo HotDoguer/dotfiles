@@ -16,7 +16,7 @@
   "editor.overviewRulerBorder": true, // Enables border for the overview ruler
   "editor.hideCursorInOverviewRuler": true, // Hides cursor mark in the overview ruler
   // "editor.guides.indentation": false, // Disables indentation guides
-  "editor.matchBrackets": "never", //false, // Disables bracket matching highlights
+  "editor.matchBrackets": "never", // Disables bracket matching highlights
   "editor.glyphMargin": true, // Enables the space for debugging indicators
   "editor.formatOnSave": true, // Automatically formats the document on save
   // "editor.wordWrap": "on", // Enables word wrapping
@@ -101,7 +101,7 @@
   // TOOLS & EXTENSIONS SETTINGS
   "cSpell.language": "en,es",
   "cSpell.diagnosticLevel": "Hint",
-  "todo-tree.ripgrep.ripgrep": "C:\\Users\\alexs\\AppData\\Local\\Programs\\Microsoft VS Code\\resources\\app\\node_modules\\@vscode\\ripgrep-universal\\bin\\win32-x64\\rg.exe",
+  "todo-tree.ripgrep.ripgrep": "C:\\Users\\alexs\\AppData\\Local\\Microsoft\\WinGet\\Links\\rg.exe",
   "docker.containers.description": ["ContainerName", "Status"], // Sets the container description format
   "database-client.autoSync": true, // Automatically syncs the database client
 
